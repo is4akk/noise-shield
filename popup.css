@@ -1,0 +1,148 @@
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #14161a;
+  color: #e8e8ea;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.subtitle {
+  margin: 2px 0 16px;
+  font-size: 12px;
+  color: #9a9aa2;
+}
+
+.toggle-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.toggle-row strong {
+  font-size: 13px;
+}
+
+.toggle-row p {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: #9a9aa2;
+  line-height: 1.4;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #3a3a42;
+  border-radius: 22px;
+  transition: 0.2s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 16px;
+  width: 16px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+input:checked + .slider {
+  background: #5b8dfb;
+}
+
+input:checked + .slider::before {
+  transform: translateX(16px);
+}
+
+.sub-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0 16px;
+  padding-left: 4px;
+  font-size: 12px;
+  color: #c8c8ce;
+}
+
+.interval {
+  margin-bottom: 16px;
+}
+
+.interval label {
+  display: block;
+  font-size: 12px;
+  color: #9a9aa2;
+  margin-bottom: 6px;
+}
+
+.interval-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.interval-inputs input {
+  width: 60px;
+  padding: 4px 6px;
+  background: #1f2127;
+  border: 1px solid #3a3a42;
+  border-radius: 6px;
+  color: #e8e8ea;
+  font-size: 12px;
+}
+
+.interval-inputs span {
+  font-size: 12px;
+  color: #9a9aa2;
+}
+
+.log {
+  border-top: 1px solid #2a2a31;
+  padding-top: 10px;
+}
+
+.log strong {
+  font-size: 12px;
+}
+
+#eventLog {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  max-height: 120px;
+  overflow-y: auto;
+  font-size: 11px;
+  color: #9a9aa2;
+}
+
+#eventLog li {
+  padding: 3px 0;
+  border-bottom: 1px solid #202128;
+}

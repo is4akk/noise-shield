@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Noise Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Noise Shield</h1>
+    <p class="subtitle">Anti-tracking noise generator</p>
+  </header>
+
+  <section class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" id="noiseEnabled" />
+      <span class="slider"></span>
+    </label>
+    <div>
+      <strong>Decoy traffic</strong>
+      <p>Sends fake searches &amp; site visits to dilute your ad/tracker profile.</p>
+    </div>
+  </section>
+
+  <section class="toggle-row">
+    <label class="switch">
+      <input type="checkbox" id="fingerprintEnabled" />
+      <span class="slider"></span>
+    </label>
+    <div>
+      <strong>Fingerprint noise</strong>
+      <p>Randomizes canvas, audio &amp; WebGL fingerprinting signals.</p>
+    </div>
+  </section>
+
+  <section class="sub-toggles">
+    <label><input type="checkbox" id="decoySearchesEnabled" /> Decoy searches</label>
+    <label><input type="checkbox" id="decoyVisitsEnabled" /> Decoy site visits</label>
+  </section>
+
+  <section class="interval">
+    <label>Noise interval (minutes)</label>
+    <div class="interval-inputs">
+      <input type="number" id="minInterval" min="1" max="120" />
+      <span>to</span>
+      <input type="number" id="maxInterval" min="1" max="120" />
+    </div>
+  </section>
+
+  <section class="log">
+    <strong>Recent activity</strong>
+    <ul id="eventLog"></ul>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
