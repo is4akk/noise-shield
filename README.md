@@ -1,6 +1,6 @@
 # Noise Shield — Anti-Tracking Browser Extension
 
-Noise Shield is a lightweight Chromium extension (Brave, Opera GX, Chrome) that makes cross-site tracking less reliable. It periodically fires decoy searches and site visits across unrelated topics to blur your real browsing interests, and randomizes canvas, audio, and WebGL fingerprinting signals so your device is harder to uniquely identify across sessions. Fully configurable — toggle each feature independently and tune the noise interval from the popup.
+Noise Shield is a lightweight Chromium extension (Brave, Opera GX, Chrome) that makes cross-site tracking less reliable. It periodically fires decoy searches and site visits across unrelated topics to blur your real browsing interests, and randomises canvas, audio, and WebGL fingerprinting signals so your device is harder to uniquely identify across sessions. Fully configurable, toggle each feature independently and tune the noise interval from the popup.
 
 ## Features
 
