@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Noise Shield — Anti-Tracking",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Pollutes tracker/advertiser profiles with noise and randomizes browser fingerprinting signals.",
   "permissions": ["storage", "alarms", "scripting", "tabs"],
   "host_permissions": ["<all_urls>"],

@@ -5,8 +5,8 @@
 const DEFAULT_SETTINGS = {
   noiseEnabled: true,
   fingerprintEnabled: true,
-  minIntervalMinutes: 4,
-  maxIntervalMinutes: 12,
+  minIntervalMinutes: 1,
+  maxIntervalMinutes: 10,
   decoySearchesEnabled: true,
   decoyVisitsEnabled: true
 };
@@ -86,9 +86,9 @@ async function fireDecoySearch() {
   try {
     // no-cors / background fetch — mimics a query without disrupting the user's tabs
     await fetch(url, { method: "GET", credentials: "omit", mode: "no-cors" });
-    logEvent(`decoy search: "${query}"`);
+    await logEvent(`decoy search: "${query}"`);
   } catch (e) {
-    logEvent(`decoy search failed: ${e.message}`);
+    await logEvent(`decoy search failed: ${e.message}`);
   }
 }
 
@@ -96,9 +96,9 @@ async function fireDecoyVisit() {
   const url = pick(DECOY_SITES);
   try {
     await fetch(url, { method: "GET", credentials: "omit", mode: "no-cors" });
-    logEvent(`decoy visit: ${url}`);
+    await logEvent(`decoy visit: ${url}`);
   } catch (e) {
-    logEvent(`decoy visit failed: ${e.message}`);
+    await logEvent(`decoy visit failed: ${e.message}`);
   }
 }
 
@@ -111,7 +111,7 @@ async function logEvent(msg) {
 async function scheduleNext() {
   const settings = await getSettings();
   const minutes = randomBetween(settings.minIntervalMinutes, settings.maxIntervalMinutes);
-  chrome.alarms.create("noiseTick", { delayInMinutes: minutes });
+  await chrome.alarms.create("noiseTick", { delayInMinutes: minutes });
 }
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
@@ -121,15 +121,28 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     if (settings.decoySearchesEnabled && Math.random() < 0.6) await fireDecoySearch();
     if (settings.decoyVisitsEnabled && Math.random() < 0.4) await fireDecoyVisit();
   }
-  scheduleNext();
+  // Must be awaited: MV3 service workers can be torn down as soon as the
+  // listener's promise settles, and an un-awaited scheduleNext() here would
+  // sometimes get killed before chrome.alarms.create() actually ran —
+  // silently ending the noise cycle for good (this was the "stopped working" bug).
+  await scheduleNext();
 });
 
 chrome.runtime.onInstalled.addListener(async () => {
   const settings = await getSettings();
   await chrome.storage.local.set(settings);
-  scheduleNext();
+  await scheduleNext();
 });
 
-chrome.runtime.onStartup.addListener(() => {
-  scheduleNext();
+chrome.runtime.onStartup.addListener(async () => {
+  await scheduleNext();
+});
+
+// Safety net: if the alarm ever goes missing (e.g. it was dropped by the
+// bug above on an older install, or cleared some other way), re-arm it the
+// next time the service worker wakes up for any reason.
+chrome.runtime.onMessage.addListener(() => {
+  chrome.alarms.get("noiseTick", (alarm) => {
+    if (!alarm) scheduleNext();
+  });
 });

@@ -57,7 +57,24 @@ function attachListeners() {
   });
 }
 
+// Live-refresh the log (and any settings changed elsewhere) while the
+// popup is open, instead of only reflecting state from when it was opened.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local") return;
+  if (changes.eventLog) {
+    renderLog(changes.eventLog.newValue || []);
+  }
+  for (const field of fields) {
+    if (changes[field] && document.getElementById(field)) {
+      document.getElementById(field).checked = changes[field].newValue;
+    }
+  }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
   load();
   attachListeners();
+  // Nudge the background worker so it can re-arm the noise alarm if it
+  // was ever dropped (see the safety net in background.js).
+  chrome.runtime.sendMessage({ type: "ping" }).catch(() => {});
 });
